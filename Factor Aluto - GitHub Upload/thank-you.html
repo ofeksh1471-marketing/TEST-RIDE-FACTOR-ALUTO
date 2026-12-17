@@ -251,7 +251,24 @@
     }
   </style>
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0P68P7BXVK"></script>
+<!-- Recycles cookie banner: consent default, only when the page runs inside recycles.co.il - must run before GA4 -->
+    <script>
+      if (window.parent !== window) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function(){ dataLayer.push(arguments); };
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          analytics_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          personalization_storage: 'denied',
+          functionality_storage: 'denied',
+          security_storage: 'granted',
+          wait_for_update: 500
+        });
+      }
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0P68P7BXVK"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -467,5 +484,33 @@
     });
   </script>
 
-</body>
+<!-- Recycles cookie banner: receive the visitor's choice from recycles.co.il -->
+    <script>
+      (function () {
+        if (window.parent === window) return;
+        var PARENT_ORIGIN = "https://www.recycles.co.il";
+        window.addEventListener("message", function (event) {
+          if (event.origin !== PARENT_ORIGIN) return;
+          if (event.source !== window.parent) return;
+          if (!event.data || event.data.type !== "recycles-consent") return;
+          var consent = event.data.consent;
+          if (!consent) return;
+          window.parentConsent = consent;
+          if (typeof window.gtag === "function") window.gtag("consent", "update", consent);
+          if (typeof window.fbq === "function") {
+            window.fbq("consent", consent.ad_storage === "granted" ? "grant" : "revoke");
+          }
+          window.dispatchEvent(new CustomEvent("recyclesConsentUpdated", { detail: consent }));
+        });
+        function askConsent() {
+          if (window.parentConsent) return;
+          window.parent.postMessage({ type: "recycles-consent-ready" }, PARENT_ORIGIN);
+        }
+        askConsent();
+        setTimeout(askConsent, 500);
+        setTimeout(askConsent, 1500);
+        setTimeout(askConsent, 3000);
+      })();
+    </script>
+  </body>
 </html>
