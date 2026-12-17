@@ -274,7 +274,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag("js", new Date());
 
-  gtag("config", "G-0P68P7BXVK");
+  gtag("config", "G-0P68P7BXVK", window.parent !== window ? { send_page_view: false } : {}); gtag("event", "generate_lead", { lead_type: "test_ride", test_ride: "factor_aluto" });
 </script>
 </head>
 <body>

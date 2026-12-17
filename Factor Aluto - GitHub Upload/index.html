@@ -722,7 +722,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag("js", new Date());
 
-  gtag("config", "G-0P68P7BXVK");
+  gtag("config", "G-0P68P7BXVK", window.parent !== window ? { send_page_view: false } : {});
 </script>
 </head>
 <body>
